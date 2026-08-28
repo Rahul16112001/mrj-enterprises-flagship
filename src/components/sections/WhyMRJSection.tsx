@@ -14,7 +14,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export const WhyMRJSection: React.FC = () => {
   return (
-    <section className="relative py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-surface-400 border-t border-white/[0.06]">
+    <section className="relative py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-surface-400 border-t border-black/[0.06] dark:border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           badge="OUR ADVANTAGE"
@@ -30,19 +30,19 @@ export const WhyMRJSection: React.FC = () => {
             return (
               <div
                 key={item.number}
-                className="rounded-3xl p-8 bg-surface-200/80 border border-white/[0.08] hover:border-brand-blue/30 hover:bg-surface-100/90 transition-all duration-300 shadow-card flex flex-col justify-between"
+                className="rounded-3xl p-8 bg-surface-100 border border-black/10 dark:border-white/[0.08] hover:border-brand-blue/40 transition-all duration-300 shadow-card flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between pb-6 border-b border-white/[0.08] mb-6">
+                  <div className="flex items-center justify-between pb-6 border-b border-black/5 dark:border-white/[0.08] mb-6">
                     <span className="text-xs font-mono font-bold text-slate-500">
                       {item.number}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-surface-300 border border-white/10 flex items-center justify-center text-brand-blue">
+                    <div className="w-10 h-10 rounded-xl bg-surface-200 border border-black/5 dark:border-white/10 flex items-center justify-center text-brand-blue">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white font-sans mb-1">
+                  <h3 className="text-lg font-bold text-foreground font-sans mb-1">
                     {item.title}
                   </h3>
 
@@ -50,12 +50,12 @@ export const WhyMRJSection: React.FC = () => {
                     "{item.statement}"
                   </p>
 
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] font-mono text-slate-500">
+                <div className="pt-6 mt-6 border-t border-black/5 dark:border-white/[0.06] text-[11px] font-mono text-slate-500">
                   MRJ ENGINEERING PRINCIPLE
                 </div>
               </div>

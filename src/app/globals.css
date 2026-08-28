@@ -2,15 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light Theme Variables */
 :root {
-  --background: #080B12;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --surface-50: #E2E8F0;
+  --surface-100: #FFFFFF;
+  --surface-200: #F1F5F9;
+  --surface-300: #E2E8F0;
+  --surface-400: #F8FAFC;
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(59, 130, 246, 0.3);
+  --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
+  --card-border: rgba(15, 23, 42, 0.08);
+}
+
+/* Dark Theme Variables */
+.dark {
+  --background: #05070D;
   --foreground: #F8FAFC;
+  --surface-50: #1E2638;
+  --surface-100: #111827;
+  --surface-200: #0A0E18;
+  --surface-300: #05070D;
+  --surface-400: #05070D;
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.35);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --card-border: rgba(255, 255, 255, 0.08);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
-  background-color: #080B12;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
@@ -18,13 +42,12 @@ body {
   background: var(--background);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
-  selection-background-color: #3B82F6;
-  selection-color: #FFFFFF;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
   background: rgba(59, 130, 246, 0.3);
-  color: #FFFFFF;
+  color: inherit;
 }
 
 /* Sleek Minimal Scrollbar */
@@ -34,16 +57,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080B12;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(150, 150, 150, 0.25);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.5);
 }
 
 @keyframes fadeIn {
@@ -59,6 +82,17 @@ body {
 
 .animate-fadeIn {
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pulse data flow animation */
+@keyframes dataFlow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(200%); opacity: 0; }
+}
+
+.animate-dataFlow {
+  animation: dataFlow 2s ease-in-out infinite;
 }
 
 /* Reduced motion support */

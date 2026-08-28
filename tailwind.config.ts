@@ -10,14 +10,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#080B12",
-        foreground: "#F8FAFC",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
         surface: {
-          50: "#1E2638",
-          100: "#141B2D",
-          200: "#0D1322",
-          300: "#090D18",
-          400: "#060810",
+          50: "var(--surface-50)",
+          100: "var(--surface-100)",
+          200: "var(--surface-200)",
+          300: "var(--surface-300)",
+          400: "var(--surface-400)",
         },
         brand: {
           blue: "#3B82F6",
@@ -34,10 +34,10 @@ const config: Config = {
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       boxShadow: {
-        "card": "0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08)",
-        "card-hover": "0 12px 32px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.3)",
+        "card": "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
         "button": "0 2px 10px rgba(59, 130, 246, 0.3)",
-        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        "glass": "var(--shadow-glass)",
       }
     },
   },

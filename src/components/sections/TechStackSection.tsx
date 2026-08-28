@@ -1,5 +1,4 @@
 import React from "react";
-import { Code2, Server, Database, Smartphone, Brain, Cloud, Terminal, Layers } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const TECH_ITEMS = [
@@ -19,7 +18,7 @@ const TECH_ITEMS = [
 
 export const TechStackSection: React.FC = () => {
   return (
-    <section className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-surface-300/40 border-t border-white/[0.06]">
+    <section className="relative py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-surface-300/40 border-t border-black/[0.06] dark:border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           badge="TECH STACK"
@@ -32,15 +31,15 @@ export const TechStackSection: React.FC = () => {
           {TECH_ITEMS.map((tech, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-surface-200/90 border border-white/[0.08] hover:border-brand-blue/30 transition-all"
+              className="p-5 rounded-2xl bg-surface-100 border border-black/10 dark:border-white/[0.08] hover:border-brand-blue/30 transition-all shadow-sm"
             >
               <span className="text-[10px] font-mono font-bold text-brand-blue uppercase tracking-wider block mb-1">
                 {tech.category}
               </span>
-              <h4 className="text-base font-bold text-white font-sans mb-1.5">
+              <h4 className="text-base font-bold text-foreground font-sans mb-1.5">
                 {tech.name}
               </h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 {tech.desc}
               </p>
             </div>

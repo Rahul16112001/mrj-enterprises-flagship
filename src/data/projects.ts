@@ -65,6 +65,7 @@ export const SELECTED_PRODUCTS: CaseStudy[] = [
     badge: "AI-Powered Mobile App",
     tagline: "Intelligent Audio Experience & Player",
     subtitle: "A smart Android and web audio player built with on-device acoustic BPM analysis, AI mood recommendations, and offline-first Room database sync.",
+    liveUrl: "https://mrj-music.vercel.app/",
     problem: "Most music apps consume excessive cellular data, fail when internet drops, and offer repetitive recommendation algorithms that ignore local device audio libraries.",
     whatWeBuilt: "We designed and developed an intelligent hybrid audio platform combining native Kotlin ExoPlayer performance, on-device audio signal processing, semantic NLP search, and automatic offline caching.",
     businessImpact: [
