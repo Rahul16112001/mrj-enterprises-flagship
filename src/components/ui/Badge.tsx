@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "cyan" | "purple" | "blue" | "emerald" | "amber" | "neutral";
+  variant?: "blue" | "purple" | "cyan" | "emerald" | "amber" | "neutral";
   size?: "sm" | "md";
   className?: string;
   dot?: boolean;
@@ -11,38 +11,38 @@ interface BadgeProps {
 
 export const Badge: React.FC<BadgeProps> = ({
   children,
-  variant = "cyan",
+  variant = "blue",
   size = "sm",
   className,
   dot = false,
 }) => {
   const variantStyles = {
-    cyan: "bg-brand-cyan/10 text-brand-cyan border-brand-cyan/30 shadow-[0_0_12px_rgba(0,240,255,0.15)]",
-    purple: "bg-brand-purple/10 text-brand-purple border-brand-purple/30 shadow-[0_0_12px_rgba(139,92,246,0.15)]",
-    blue: "bg-brand-blue/10 text-brand-blue border-brand-blue/30 shadow-[0_0_12px_rgba(59,130,246,0.15)]",
-    emerald: "bg-brand-emerald/10 text-brand-emerald border-brand-emerald/30 shadow-[0_0_12px_rgba(16,185,129,0.15)]",
-    amber: "bg-brand-amber/10 text-brand-amber border-brand-amber/30 shadow-[0_0_12px_rgba(245,158,11,0.15)]",
-    neutral: "bg-white/5 text-slate-300 border-white/10",
+    blue: "bg-blue-500/10 text-blue-400 border-blue-500/25",
+    purple: "bg-purple-500/10 text-purple-400 border-purple-500/25",
+    cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/25",
+    emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
+    amber: "bg-amber-500/10 text-amber-400 border-amber-500/25",
+    neutral: "bg-white/[0.06] text-slate-300 border-white/10",
   };
 
   const dotColors = {
-    cyan: "bg-brand-cyan",
-    purple: "bg-brand-purple",
-    blue: "bg-brand-blue",
-    emerald: "bg-brand-emerald",
-    amber: "bg-brand-amber",
+    blue: "bg-blue-400",
+    purple: "bg-purple-400",
+    cyan: "bg-cyan-400",
+    emerald: "bg-emerald-400",
+    amber: "bg-amber-400",
     neutral: "bg-slate-400",
   };
 
   const sizeStyles = {
-    sm: "text-xs px-2.5 py-1 tracking-wide font-mono",
-    md: "text-xs px-3 py-1.5 tracking-wider font-mono uppercase",
+    sm: "text-xs px-3 py-1 font-medium",
+    md: "text-xs px-3.5 py-1.5 font-medium tracking-wide uppercase",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border transition-colors",
+        "inline-flex items-center gap-2 rounded-full border transition-colors",
         variantStyles[variant],
         sizeStyles[size],
         className
@@ -51,7 +51,7 @@ export const Badge: React.FC<BadgeProps> = ({
       {dot && (
         <span
           className={cn(
-            "w-1.5 h-1.5 rounded-full animate-pulse",
+            "w-1.5 h-1.5 rounded-full",
             dotColors[variant]
           )}
         />

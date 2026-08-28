@@ -10,65 +10,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#05070D",
+        background: "#080B12",
         foreground: "#F8FAFC",
         surface: {
-          50: "#131B2E",
-          100: "#0F172A",
-          200: "#0A0E18",
-          300: "#070A12",
-          400: "#05070D",
+          50: "#1E2638",
+          100: "#141B2D",
+          200: "#0D1322",
+          300: "#090D18",
+          400: "#060810",
         },
         brand: {
-          cyan: "#00F0FF",
           blue: "#3B82F6",
+          indigo: "#6366F1",
           purple: "#8B5CF6",
+          cyan: "#06B6D4",
           emerald: "#10B981",
           amber: "#F59E0B",
         },
-        border: {
-          subtle: "rgba(255, 255, 255, 0.08)",
-          medium: "rgba(255, 255, 255, 0.15)",
-          active: "rgba(0, 240, 255, 0.4)",
-        }
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        "cyber-grid": "linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
-      },
-      backgroundSize: {
-        "cyber-grid": "32px 32px",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-plus-jakarta)", "var(--font-inter)", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
-      animation: {
-        "pulse-glow": "pulseGlow 4s ease-in-out infinite",
-        "scan-line": "scanLine 8s linear infinite",
-        "flow-data": "flowData 3s ease-in-out infinite",
-        "spin-slow": "spin 20s linear infinite",
-      },
-      keyframes: {
-        pulseGlow: {
-          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
-          "50%": { opacity: "0.8", transform: "scale(1.03)" },
-        },
-        scanLine: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(1000%)" },
-        },
-        flowData: {
-          "0%": { strokeDashoffset: "100" },
-          "100%": { strokeDashoffset: "0" },
-        }
-      },
       boxShadow: {
-        "glow-cyan": "0 0 30px -5px rgba(0, 240, 255, 0.3)",
-        "glow-purple": "0 0 30px -5px rgba(139, 92, 246, 0.3)",
-        "glow-blue": "0 0 30px -5px rgba(59, 130, 246, 0.3)",
-        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.4)",
+        "card": "0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08)",
+        "card-hover": "0 12px 32px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.3)",
+        "button": "0 2px 10px rgba(59, 130, 246, 0.3)",
+        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
       }
     },
   },
