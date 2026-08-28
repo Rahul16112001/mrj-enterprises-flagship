@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ExternalLink, ArrowUpRight, CheckCircle2, Play, Smartphone, ChefHat, MessageSquare, ShieldCheck, RefreshCw, Zap, Activity, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, ArrowUpRight, CheckCircle2, Play, Smartphone, ChefHat, MessageSquare, ShieldCheck, RefreshCw, Zap, Activity, ArrowRight, Music, MonitorPlay } from "lucide-react";
 import { SELECTED_PRODUCTS, CaseStudy } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
@@ -15,10 +16,6 @@ export const SelectedWork: React.FC = () => {
   // Interactive states for Ozzie Vault
   const [cdnFailover, setCdnFailover] = useState<"CDN-Alpha (Origin)" | "CDN-Beta (Failover)">("CDN-Alpha (Origin)");
   const [isSwitching, setIsSwitching] = useState(false);
-
-  // Interactive states for MRJ Music
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [currentBpm, setCurrentBpm] = useState(128);
 
   // Interactive states for QFlow
   const [qflowStep, setQflowStep] = useState<"IDLE" | "ORDER_SENT" | "KDS_DISPATCHED">("IDLE");
@@ -72,7 +69,7 @@ export const SelectedWork: React.FC = () => {
                       href={ozzieVault.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-mono text-brand-blue hover:underline flex items-center gap-1 transition-colors"
+                      className="text-xs font-mono text-brand-blue hover:underline flex items-center gap-1 transition-colors font-semibold"
                     >
                       <span>ozzievault.com</span>
                       <ExternalLink className="w-3 h-3" />
@@ -138,56 +135,55 @@ export const SelectedWork: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Interactive Mockup Viewport */}
-              <div className="lg:col-span-6">
-                <div className="rounded-2xl bg-surface-200 border border-black/10 dark:border-white/10 p-5 shadow-xl">
-                  <div className="flex items-center justify-between pb-3 border-b border-black/5 dark:border-white/10 text-xs font-mono text-slate-500">
-                    <span className="flex items-center gap-1.5 text-foreground font-bold">
-                      <Play className="w-3.5 h-3.5 text-brand-blue fill-brand-blue" />
-                      4K Video Player Telemetry
+              {/* Right: Real Built Product Screenshot with Interactive Telemetry Overlay */}
+              <div className="lg:col-span-6 space-y-3">
+                <div className="rounded-2xl bg-surface-200 border border-black/10 dark:border-white/10 p-3 sm:p-4 shadow-xl overflow-hidden group">
+                  {/* Browser / Dashboard Header */}
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/5 dark:border-white/10 text-xs font-mono text-slate-500">
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                      </div>
+                      <span className="font-semibold text-foreground text-[11px] flex items-center gap-1">
+                        <MonitorPlay className="w-3 h-3 text-brand-blue" />
+                        Ozzie Vault VOD Console
+                      </span>
+                    </div>
+                    <span className="text-brand-emerald font-bold text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                      ● LIVE PRODUCTION
                     </span>
-                    <span className="text-brand-blue font-bold">{cdnFailover}</span>
                   </div>
 
-                  <div className="my-5 p-4 rounded-xl bg-surface-100 border border-black/5 dark:border-white/5 space-y-4">
-                    <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-                      <div className="p-3 rounded-lg bg-surface-200 border border-black/5 dark:border-white/5">
-                        <span className="text-[10px] text-slate-500 block">EGRESS ROUTE</span>
-                        <span className="font-bold text-foreground uppercase">{cdnFailover}</span>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface-200 border border-black/5 dark:border-white/5">
-                        <span className="text-[10px] text-slate-500 block">TOKEN STATE</span>
-                        <span className="font-bold text-brand-emerald flex items-center gap-1">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          AES-128 ENCRYPTED
-                        </span>
-                      </div>
-                    </div>
+                  {/* Real Product Image */}
+                  <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-black/5 dark:border-white/10 shadow-md">
+                    <Image
+                      src="/images/ozzie-vault-preview.png"
+                      alt="Ozzie Vault VOD and 4K Streaming Operations Console"
+                      fill
+                      className="object-cover object-top group-hover:scale-102 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      priority
+                    />
+                  </div>
 
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-slate-500">
-                        <span>4K Ultra HD Transcode Buffer</span>
-                        <span className="text-foreground font-semibold">99.98% Health</span>
-                      </div>
-                      <div className="w-full bg-surface-300 h-2 rounded-full overflow-hidden">
-                        <div className="bg-brand-blue h-full w-5/6 rounded-full" />
-                      </div>
+                  {/* Dynamic Status Strip */}
+                  <div className="mt-3 p-3 rounded-xl bg-surface-100 border border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono">
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-500">ACTIVE EGRESS:</span>
+                      <span className="text-brand-blue font-bold">{cdnFailover}</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={handleSimulateCdn}
                       disabled={isSwitching}
-                      className="w-full py-2.5 rounded-xl bg-surface-200 hover:bg-surface-300 border border-black/10 dark:border-white/10 font-mono text-xs text-brand-blue flex items-center justify-center gap-2 transition-all font-semibold"
+                      className="px-3 py-1 rounded-lg bg-surface-200 hover:bg-surface-300 border border-black/5 dark:border-white/10 text-brand-blue text-[11px] font-bold flex items-center gap-1.5 transition-all"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${isSwitching ? "animate-spin" : ""}`} />
-                      <span>{isSwitching ? "REROUTING EGRESS..." : "SIMULATE CDN FAILOVER"}</span>
+                      <RefreshCw className={`w-3 h-3 ${isSwitching ? "animate-spin" : ""}`} />
+                      <span>{isSwitching ? "Rerouting..." : "Test Failover"}</span>
                     </button>
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1">
-                    <span>DATABASE: POSTGRESQL + PRISMA</span>
-                    <span className="text-brand-emerald font-semibold">PRODUCTION ACTIVE</span>
                   </div>
                 </div>
               </div>
@@ -208,7 +204,7 @@ export const SelectedWork: React.FC = () => {
                       href={mrjMusic.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-mono text-brand-purple hover:underline flex items-center gap-1 transition-colors"
+                      className="text-xs font-mono text-brand-purple hover:underline flex items-center gap-1 transition-colors font-semibold"
                     >
                       <span>mrj-music.vercel.app</span>
                       <ExternalLink className="w-3 h-3" />
@@ -274,49 +270,33 @@ export const SelectedWork: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Interactive Mockup Viewport (Smartphone Frame) */}
+              {/* Right: Real Built Product Screenshot Mockup Frame */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="w-full max-w-sm rounded-3xl bg-surface-200 border border-black/10 dark:border-white/10 p-5 shadow-xl space-y-4">
-                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 pb-2 border-b border-black/5 dark:border-white/10">
+                <div className="w-full max-w-sm rounded-3xl bg-surface-200 border border-black/10 dark:border-white/10 p-4 shadow-2xl group">
+                  <div className="flex items-center justify-between text-xs font-mono text-slate-500 pb-2.5 mb-3 border-b border-black/5 dark:border-white/10">
                     <span className="flex items-center gap-1.5 text-foreground font-bold">
-                      <Smartphone className="w-3.5 h-3.5 text-brand-purple" />
-                      Mobile Audio Player
+                      <Music className="w-3.5 h-3.5 text-brand-purple" />
+                      MRJ Music Player UI
                     </span>
-                    <span className="text-brand-purple font-bold">Room DB Offline</span>
+                    <span className="text-brand-purple font-bold text-[10px] bg-purple-500/10 px-2 py-0.5 rounded-full">
+                      ● ONLINE & OFFLINE
+                    </span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-surface-100 border border-black/5 dark:border-white/5 space-y-4 text-center">
-                    <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand-purple/40 to-brand-blue/30 mx-auto flex items-center justify-center border border-black/10 dark:border-white/10 shadow-md">
-                      <Activity className={`w-10 h-10 text-white ${isPlayingAudio ? "animate-pulse" : "opacity-60"}`} />
-                    </div>
-
-                    <div>
-                      <h4 className="font-bold text-foreground text-base">Neural Focus Flow</h4>
-                      <p className="text-xs text-slate-500">AI Mood Radar • {currentBpm} BPM</p>
-                    </div>
-
-                    <div className="flex items-center justify-center gap-3 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => setCurrentBpm((prev) => (prev === 128 ? 95 : 128))}
-                        className="px-3 py-1.5 rounded-lg bg-surface-200 border border-black/10 dark:border-white/10 font-mono text-xs text-slate-700 dark:text-slate-300 hover:bg-surface-300"
-                      >
-                        Toggle Tempo
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setIsPlayingAudio(!isPlayingAudio)}
-                        className="px-4 py-2 rounded-xl bg-brand-purple text-white font-bold text-xs shadow-md hover:bg-purple-600 transition-colors"
-                      >
-                        {isPlayingAudio ? "Pause Player" : "Play Interactive Audio"}
-                      </button>
-                    </div>
+                  {/* Real Screenshot Viewport */}
+                  <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-lg bg-black">
+                    <Image
+                      src="/images/mrj-music-preview.png"
+                      alt="MRJ Music Player Interface and Waveform Spectrum"
+                      fill
+                      className="object-cover object-top group-hover:scale-102 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 380px"
+                    />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-3">
                     <span>ENGINE: EXOPLAYER + KOTLIN</span>
-                    <span className="text-brand-emerald font-semibold">OFFLINE SYNC READY</span>
+                    <span className="text-brand-emerald font-semibold">ROOM DB CACHED</span>
                   </div>
                 </div>
               </div>
